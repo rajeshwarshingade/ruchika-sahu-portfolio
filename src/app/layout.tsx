@@ -96,26 +96,26 @@ export const metadata: Metadata = {
    */
   icons: {
     icon: [
-      { url: `${BASE_PATH}/rose-icon.svg`, type: "image/svg+xml" },
+      { url: `${BASE_PATH}/rose-tab.svg`, type: "image/svg+xml" },
       {
-        url: `${BASE_PATH}/rose-icon-32.png`,
+        url: `${BASE_PATH}/rose-tab-32.png`,
         sizes: "32x32",
         type: "image/png",
       },
       {
-        url: `${BASE_PATH}/rose-icon-192.png`,
+        url: `${BASE_PATH}/rose-tab-192.png`,
         sizes: "192x192",
         type: "image/png",
       },
     ],
     apple: [
       {
-        url: `${BASE_PATH}/rose-apple-icon.png`,
+        url: `${BASE_PATH}/rose-tab-apple.png`,
         sizes: "180x180",
         type: "image/png",
       },
     ],
-    shortcut: [{ url: `${BASE_PATH}/rose-icon.ico` }],
+    shortcut: [{ url: `${BASE_PATH}/rose-tab.ico` }],
   },
 };
 
