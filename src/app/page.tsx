@@ -36,7 +36,9 @@ import {
   User,
 } from "@/components/Icons";
 import { ProofLink } from "@/components/ProofLink";
+import { ProjectAtlas } from "@/components/ProjectAtlas";
 import { QaLab } from "@/components/QaLab";
+import { ScrollRing } from "@/components/ScrollRing";
 import { Section } from "@/components/Section";
 import { SocialLink } from "@/components/SocialLink";
 
@@ -472,6 +474,16 @@ export default function HomePage() {
         </div>
       </Section>
 
+      {/* ---- Project atlas ---- */}
+      <Section
+        id="atlas"
+        eyebrow="Project atlas"
+        title="Six products, one orbit"
+        intro="A spatial index of the same work. Pick a node to bring that product to the top and read what it is, what it is checked for, and where to open it."
+      >
+        <ProjectAtlas />
+      </Section>
+
       {/* ---- QA Lab ---- */}
       <Section
         id="qa-lab"
@@ -676,6 +688,8 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
+
+      <ScrollRing />
     </>
   );
 }

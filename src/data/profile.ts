@@ -1413,3 +1413,21 @@ export const QA_FLOWS = [
       "Every screen checked at 320 and 390 pixels before sign-off.",
   },
 ];
+
+/** How testing findings split by severity. Illustrative, sums to 100. */
+export const QA_SEVERITY = [
+  { label: "Critical", value: 8 },
+  { label: "High", value: 18 },
+  { label: "Medium", value: 42 },
+  { label: "Low", value: 32 },
+];
+
+/** A healthy testing loop spends effort everywhere, not only on detection. */
+export const QA_EFFORT = [
+  { label: "Detect", value: 22 },
+  { label: "Reproduce", value: 14 },
+  { label: "Report", value: 18 },
+  { label: "Fix", value: 10 },
+  { label: "Retest", value: 16 },
+  { label: "Prevent", value: 20 },
+];
