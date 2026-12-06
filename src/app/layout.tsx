@@ -90,7 +90,19 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   icons: {
-    icon: [{ url: `${BASE_PATH}/favicon.svg`, type: "image/svg+xml" }],
+    icon: [
+      { url: `${BASE_PATH}/favicon.svg`, type: "image/svg+xml" },
+      { url: `${BASE_PATH}/icon-32.png`, sizes: "32x32", type: "image/png" },
+      { url: `${BASE_PATH}/icon-192.png`, sizes: "192x192", type: "image/png" },
+    ],
+    apple: [
+      {
+        url: `${BASE_PATH}/apple-icon.png`,
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+    shortcut: [{ url: `${BASE_PATH}/favicon.ico` }],
   },
 };
 

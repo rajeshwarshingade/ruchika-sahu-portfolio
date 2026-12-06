@@ -61,7 +61,7 @@ export default function HomePage() {
       {/* ---- Hero ---- */}
       <section className="shell py-10 sm:py-16">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
+          <div className="hero-rise">
             <p className="neu-eyebrow">{PROFILE.role}</p>
 
             <h1 className="mt-4">{PROFILE.name}</h1>
@@ -93,60 +93,79 @@ export default function HomePage() {
           </div>
 
           {/*
-            The hero console. The one loud element on the page, and the only
-            place the design borrows the tester's own artefact: a short run of
-            checks beside the portrait. It says what the page is for before a
-            word of prose is read, and it is the part a visitor remembers.
+            The hero card, rebuilt as a paper profile: a warm cream stage, a
+            white nameplate and a circular portrait. It keeps the tester's own
+            run sheet as the content, so the reference's editorial calm carries
+            real information rather than a decorative headshot.
           */}
-          <div className="console p-5 sm:p-6">
-            <div className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-2 text-xs font-medium text-ink-faint">
-                <span
-                  className="size-1.5 rounded-full bg-brand"
-                  aria-hidden="true"
-                />
-                manual test run
-              </span>
-              <span className="status-pill status-pass">Covered</span>
-            </div>
+          <div className="hero-card-wrap">
+            <div className="hero-card">
+              <div className="hero-card-inner">
+                <div className="hero-card-portrait">
+                  <span className="hero-card-orbit" aria-hidden="true">
+                    <span className="hero-card-orbit-dot" />
+                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimiser, so next/image is a no-op here. */}
+                  <img
+                    src={PROFILE.photo}
+                    alt={`${PROFILE.name}, ${PROFILE.role}`}
+                    width={800}
+                    height={1200}
+                    className="hero-card-img"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </div>
 
-            <div className="mt-4 grid items-center gap-5 sm:grid-cols-[0.85fr_1.15fr]">
-              <div className="overflow-hidden rounded-xl border border-line bg-surface-deep">
-                {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimiser, so next/image is a no-op here. */}
-                <img
-                  src={PROFILE.photo}
-                  alt={`${PROFILE.name}, ${PROFILE.role}`}
-                  width={800}
-                  height={1200}
-                  className="aspect-[3/4] w-full object-cover"
-                  fetchPriority="high"
-                  decoding="async"
-                />
+                <div className="hero-card-panel">
+                  <div className="hero-card-top">
+                    <span className="hero-card-kicker">
+                      <span className="hero-card-live" aria-hidden="true" />
+                      manual test run
+                    </span>
+                    <span className="hero-card-pill">
+                      <Check size={12} weight="bold" />
+                      Covered
+                    </span>
+                  </div>
+
+                  <p className="hero-card-name">{PROFILE.name}</p>
+                  <p className="hero-card-role">{PROFILE.role}</p>
+
+                  <ul className="hero-card-checks">
+                    <li className="hero-card-check">
+                      <span className="hero-card-check-icon" aria-hidden="true">
+                        <Check size={11} weight="bold" />
+                      </span>
+                      Navigation &amp; links
+                    </li>
+                    <li className="hero-card-check">
+                      <span className="hero-card-check-icon" aria-hidden="true">
+                        <Check size={11} weight="bold" />
+                      </span>
+                      Forms &amp; validation
+                    </li>
+                    <li className="hero-card-check">
+                      <span className="hero-card-check-icon" aria-hidden="true">
+                        <Check size={11} weight="bold" />
+                      </span>
+                      Readability &amp; layout
+                    </li>
+                    <li className="hero-card-check">
+                      <span className="hero-card-check-icon" aria-hidden="true">
+                        <Check size={11} weight="bold" />
+                      </span>
+                      Bugs with repro steps
+                    </li>
+                  </ul>
+
+                  <div className="hero-card-foot">
+                    <span>Tested by hand</span>
+                    <span className="hero-card-foot-line" aria-hidden="true" />
+                    <span>Reported clearly</span>
+                  </div>
+                </div>
               </div>
-
-              <ul className="flex flex-col gap-3">
-                <li className="check-row">
-                  <Check size={16} weight="bold" />
-                  Navigation &amp; links
-                </li>
-                <li className="check-row">
-                  <Check size={16} weight="bold" />
-                  Forms &amp; validation
-                </li>
-                <li className="check-row">
-                  <Check size={16} weight="bold" />
-                  Readability &amp; layout
-                </li>
-                <li className="check-row">
-                  <Check size={16} weight="bold" />
-                  Bugs with repro steps
-                </li>
-              </ul>
-            </div>
-
-            <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4 text-xs text-ink-faint">
-              <span>Tested by hand</span>
-              <span>Reported clearly</span>
             </div>
           </div>
         </div>

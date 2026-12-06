@@ -40,9 +40,14 @@ export const PROFILE = {
    * that needs judgement rather than a checklist.
    */
   roles: ["Tester", "UI/UX Reviewer"] as const,
-  /** Used in <title> and the meta description. */
-  title:
-    "Ruchika Sahu | Tester — Manual Testing, Bug Reporting, UI/UX Review",
+  /**
+   * Used in <title>.
+   *
+   * Kept short so a browser tab shows the whole name instead of truncating at
+   * the specialisms. The description below carries the keywords that used to
+   * crowd the title.
+   */
+  title: "Ruchika Sahu | Tester",
   /**
    * One sentence that names the outcome, not the tool list.
    *
