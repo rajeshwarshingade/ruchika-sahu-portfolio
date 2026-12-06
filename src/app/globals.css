@@ -1,0 +1,765 @@
+/*
+ * ==========================================================================
+   Ruchika Sahu — "Quality Lab"
+   --------------------------------------------------------------------------
+   A dark testing workspace rather than a light neumorphic surface. The
+   reference palette is near-black navy with a cyan signal colour, so the
+   system is built as a control room: deep surfaces, hairline borders, one
+   bright accent that marks status and action, and a warm coral reserved for
+   failures.
+
+   The class names are inherited from the previous site (`.neu-raised`,
+   `.neu-inset`, `.shell`) on purpose. Changing every call site would have been
+   a large diff for no visual gain; the materials underneath are what changed.
+   ==========================================================================
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* --- Type ------------------------------------------------------------- */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* --- Surfaces --------------------------------------------------------- */
+  /*
+   * Named surfaces rather than `base`: a `--color-base` key would emit a
+   * `.text-base` colour utility and silently override Tailwind's font-size
+   * utility, which is impossible to spot in a rendered page.
+   */
+  --color-surface: #0b131c;
+  --color-surface-raised: #111d29;
+  --color-surface-deep: #081018;
+  --color-line: #1d3142;
+  --color-line-soft: #162636;
+
+  /* --- Ink -------------------------------------------------------------- */
+  /*
+   * Measured against #0b131c:
+   *   --color-ink        #e8f2f7  15.9:1  AAA
+   *   --color-ink-muted  #9db2c1   7.8:1  AAA
+   *   --color-ink-faint  #7c93a6   5.2:1  AA
+   */
+  --color-ink: #e8f2f7;
+  --color-ink-muted: #9db2c1;
+  --color-ink-faint: #7c93a6;
+
+  /* --- Brand / status --------------------------------------------------- */
+  --color-brand: #2dd4e8;
+  --color-brand-soft: #7ce9f6;
+  --color-brand-deep: #0e7490;
+  --color-accent: #ffb4a2;
+  --color-success: #4ade80;
+  --color-notice: #fbbf24;
+
+  /* --- Depth ------------------------------------------------------------ */
+  --shadow-raised-xs: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 6px 16px -10px rgba(0, 0, 0, 0.7);
+  --shadow-raised-sm: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 12px 26px -16px rgba(0, 0, 0, 0.75);
+  --shadow-raised: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 24px 48px -28px rgba(0, 0, 0, 0.85);
+  --shadow-raised-lg: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 36px 70px -34px rgba(0, 0, 0, 0.9);
+  --shadow-inset-sm: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-neu: 1rem;
+  --radius-neu-lg: 1.25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /*
+     * One light source, like the neumorphic system it replaces, but inverted:
+     * a cyan wash from the top-right and a cooler one from the bottom-left,
+     * over a very faint dot grid that reads as a lab bench rather than a
+     * texture. Both are fixed so scrolling does not drag them along.
+     */
+    background-image:
+      radial-gradient(
+        ellipse 70% 50% at 88% -8%,
+        rgba(45, 212, 232, 0.12),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at -5% 100%,
+        rgba(14, 116, 144, 0.16),
+        transparent 62%
+      );
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The dot grid, drawn behind content and never over it. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(
+      rgba(157, 178, 193, 0.11) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to bottom, black, transparent 70%);
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 70%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-transform: none;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 4.25rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  h2 {
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    font-size: 1.175rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    font-family: var(--font-sans);
+    text-wrap: pretty;
+  }
+
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 0.4rem;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #04212a;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    appearance: textfield;
+  }
+}
+
+@layer components {
+  /* --- Surfaces -------------------------------------------------------- */
+
+  .neu-raised,
+  .neu-raised-sm,
+  .neu-raised-xs,
+  .neu-raised-lg {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.028),
+        rgba(255, 255, 255, 0) 40%
+      ),
+      var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-neu);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .neu-raised-xs {
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-raised-xs);
+  }
+
+  .neu-raised-sm {
+    box-shadow: var(--shadow-raised-sm);
+  }
+
+  .neu-raised-lg {
+    border-radius: var(--radius-neu-lg);
+    box-shadow: var(--shadow-raised-lg);
+  }
+
+  .neu-inset,
+  .neu-inset-sm,
+  .neu-well {
+    background: var(--color-surface-deep);
+    border: 1px solid var(--color-line-soft);
+    border-radius: var(--radius-neu);
+    box-shadow: var(--shadow-inset);
+  }
+
+  .neu-inset-sm {
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-inset-sm);
+  }
+
+  .neu-well {
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-inset-sm);
+  }
+
+  /* --- Buttons --------------------------------------------------------- */
+
+  .neu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.975rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.1;
+    text-align: center;
+    cursor: pointer;
+    background: var(--color-surface-raised);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-raised-xs);
+    transition:
+      border-color 180ms var(--ease-soft),
+      background 180ms var(--ease-soft),
+      transform 180ms var(--ease-soft);
+  }
+
+  .neu-btn:hover:not(:disabled) {
+    border-color: var(--color-brand-deep);
+    background: #14222f;
+  }
+
+  .neu-btn:active:not(:disabled),
+  .neu-btn[aria-pressed="true"] {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-inset-sm);
+  }
+
+  .neu-btn:disabled {
+    color: var(--color-ink-faint);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .neu-btn-primary {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: #04212a;
+  }
+
+  .neu-btn-primary:hover:not(:disabled) {
+    background: var(--color-brand-soft);
+    border-color: var(--color-brand-soft);
+  }
+
+  .neu-btn-primary:active:not(:disabled) {
+    background: #1fbfd3;
+    box-shadow: inset 0 2px 6px rgba(4, 33, 42, 0.4);
+  }
+
+  .neu-btn-accent {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #3b0f08;
+  }
+
+  .neu-btn-accent:hover:not(:disabled) {
+    background: #ffc9bb;
+    border-color: #ffc9bb;
+  }
+
+  .neu-btn-success {
+    background: var(--color-success);
+    border-color: var(--color-success);
+    color: #052e16;
+  }
+
+  /* --- Forms ----------------------------------------------------------- */
+
+  .neu-input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-surface-deep);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.975rem;
+    box-shadow: var(--shadow-inset-sm);
+    transition: border-color 180ms var(--ease-soft);
+  }
+
+  .neu-input::placeholder {
+    color: var(--color-ink-faint);
+  }
+
+  .neu-input:focus-visible {
+    border-color: var(--color-brand);
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  .neu-label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    line-height: 1.2;
+    color: var(--color-ink-faint);
+  }
+
+  /* Page eyebrow: a status dot and a short kicker, not an all-caps pill. */
+  .neu-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--color-brand-soft);
+  }
+
+  .neu-eyebrow::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--color-brand);
+    box-shadow: 0 0 0 3px rgba(45, 212, 232, 0.14);
+  }
+
+  /* Compact metadata capsule. Sentence case; caps are reserved for status. */
+  .neu-capsule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--color-ink-muted);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .neu-capsule-success {
+    color: var(--color-success);
+  }
+
+  .neu-capsule-accent {
+    color: var(--color-accent);
+  }
+
+  /* --- Layout ---------------------------------------------------------- */
+
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  .shell-narrow {
+    width: 100%;
+    max-width: 54rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .shell-narrow {
+      padding-inline: 2rem;
+    }
+  }
+
+  .avatar-img {
+    display: block;
+    border-radius: 999px;
+    object-fit: cover;
+  }
+
+  .avatar-well {
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-raised-sm);
+    padding: 0.3125rem;
+  }
+
+  /* --- Proof link ------------------------------------------------------ */
+
+  .proof-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 0.25rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(45, 212, 232, 0.35);
+    text-underline-offset: 0.3rem;
+    transition:
+      text-decoration-color 160ms var(--ease-soft),
+      color 160ms var(--ease-soft);
+  }
+
+  .proof-link:hover {
+    text-decoration-color: var(--color-brand);
+    color: var(--color-brand-soft);
+  }
+
+  .proof-link-icon {
+    flex-shrink: 0;
+    opacity: 0.55;
+    transition: opacity 160ms var(--ease-soft);
+  }
+
+  .proof-link:hover .proof-link-icon,
+  .proof-link:focus-visible .proof-link-icon {
+    opacity: 1;
+  }
+
+  /* --- Cards ----------------------------------------------------------- */
+
+  .route-card,
+  .app-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-radius: var(--radius-neu-lg);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.03),
+        rgba(255, 255, 255, 0) 45%
+      ),
+      var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-raised);
+    transition:
+      transform 220ms var(--ease-soft),
+      border-color 220ms var(--ease-soft),
+      box-shadow 220ms var(--ease-soft);
+  }
+
+  .route-card:hover,
+  .app-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-brand-deep);
+    box-shadow: var(--shadow-raised-lg);
+  }
+
+  .route-card:focus-within,
+  .app-card:focus-within {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  .route-card-link::after,
+  .app-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  /* --- Prose ----------------------------------------------------------- */
+
+  .prose-studio {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .prose-studio h2 {
+    margin-top: 1.5rem;
+  }
+
+  .prose-studio ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding-left: 1.25rem;
+    list-style: none;
+  }
+
+  .prose-studio li {
+    position: relative;
+  }
+
+  .prose-studio li::before {
+    content: "";
+    position: absolute;
+    left: -1.125rem;
+    top: 0.6em;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: var(--color-brand);
+  }
+
+  /* --- Tables ---------------------------------------------------------- */
+
+  .compare {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+  }
+
+  .compare th,
+  .compare td {
+    padding: 0.8rem 0.9rem;
+    vertical-align: top;
+    font-weight: 400;
+  }
+
+  .compare thead th {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .compare tbody tr + tr th,
+  .compare tbody tr + tr td {
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  /* --- Skip link ------------------------------------------------------- */
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .break-anywhere {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================================================
+   Translucent chrome
+   --------------------------------------------------------------------------
+   Declared outside @layer. A nested @supports rule inside a component layer
+   once made the CSS processor discard every rule from that point onward, which
+   silently removed the glass surface with no error anywhere. The fallback is
+   expressed through cascade order instead: solid colour first, translucent
+   colour second.
+   ========================================================================== */
+
+.neu-glass {
+  background: var(--color-surface);
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* ==========================================================================
+   QA-specific pieces
+   ========================================================================== */
+
+/* The hero console: the page's one loud element. */
+.console {
+  position: relative;
+  border-radius: var(--radius-neu-lg);
+  border: 1px solid var(--color-line);
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 100% 0%,
+      rgba(45, 212, 232, 0.14),
+      transparent 60%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 50%),
+    var(--color-surface-raised);
+  box-shadow:
+    var(--shadow-raised-lg),
+    0 0 0 1px rgba(45, 212, 232, 0.04);
+  overflow: hidden;
+}
+
+.console::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba(45, 212, 232, 0.16) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 70% 0%,
+    black,
+    transparent 75%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 70% 0%,
+    black,
+    transparent 75%
+  );
+}
+
+/* A row in the hero's check list. */
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+
+.check-row svg {
+  flex-shrink: 0;
+  color: var(--color-success);
+}
+
+/* Status pill for table results. */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+
+.status-pass {
+  color: var(--color-success);
+  background: rgba(74, 222, 128, 0.09);
+  border-color: rgba(74, 222, 128, 0.22);
+}
+
+.status-fail {
+  color: var(--color-accent);
+  background: rgba(255, 180, 162, 0.09);
+  border-color: rgba(255, 180, 162, 0.24);
+}
+
+.status-improve {
+  color: var(--color-notice);
+  background: rgba(251, 191, 36, 0.09);
+  border-color: rgba(251, 191, 36, 0.22);
+}
+
+/* Expandable work-sample card. */
+.artifact summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.artifact summary::-webkit-details-marker {
+  display: none;
+}
+
+.artifact summary .chevron {
+  transform: rotate(90deg);
+  transition: transform 220ms var(--ease-soft);
+}
+
+.artifact[open] summary .chevron {
+  transform: rotate(-90deg);
+}
+
+.artifact summary:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* Data label used above a value, e.g. "Environment". */
+.data-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .route-card:hover,
+  .app-card:hover,
+  .neu-btn:active:not(:disabled),
+  .neu-btn[aria-pressed="true"] {
+    transform: none;
+  }
+}

@@ -1,0 +1,14 @@
+node_modules
+.next
+# `out/` is the static export produced by `npm run build`. GitHub Pages
+# publishes it through the workflow in `.github/workflows/pages.yml`, so the
+# generated copy does not belong in the repository.
+out
+.DS_Store
+*.pem
+.env*
+!.env.example
+next-env.d.ts
+tsconfig.tsbuildinfo
+.vercel
+dev.log

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rajeshwarshingade.github.io/ruchika-sahu-portfolio/sitemap.xml
