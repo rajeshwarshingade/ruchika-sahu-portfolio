@@ -89,20 +89,33 @@ export const metadata: Metadata = {
       "Manual testing, reproducible bug reports, and UI/UX review — the documents testing actually produces.",
   },
   robots: { index: true, follow: true },
+  /*
+   * The rose files carry fresh names rather than `favicon.svg` / `icon-32.png`.
+   * Browsers cache favicons by URL and can keep an old icon for days; a new
+   * filename is the only reliable way to make an update show up.
+   */
   icons: {
     icon: [
-      { url: `${BASE_PATH}/favicon.svg`, type: "image/svg+xml" },
-      { url: `${BASE_PATH}/icon-32.png`, sizes: "32x32", type: "image/png" },
-      { url: `${BASE_PATH}/icon-192.png`, sizes: "192x192", type: "image/png" },
+      { url: `${BASE_PATH}/rose-icon.svg`, type: "image/svg+xml" },
+      {
+        url: `${BASE_PATH}/rose-icon-32.png`,
+        sizes: "32x32",
+        type: "image/png",
+      },
+      {
+        url: `${BASE_PATH}/rose-icon-192.png`,
+        sizes: "192x192",
+        type: "image/png",
+      },
     ],
     apple: [
       {
-        url: `${BASE_PATH}/apple-icon.png`,
+        url: `${BASE_PATH}/rose-apple-icon.png`,
         sizes: "180x180",
         type: "image/png",
       },
     ],
-    shortcut: [{ url: `${BASE_PATH}/favicon.ico` }],
+    shortcut: [{ url: `${BASE_PATH}/rose-icon.ico` }],
   },
 };
 

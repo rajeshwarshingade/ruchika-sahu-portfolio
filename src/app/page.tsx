@@ -102,9 +102,6 @@ export default function HomePage() {
             <div className="hero-card">
               <div className="hero-card-inner">
                 <div className="hero-card-portrait">
-                  <span className="hero-card-orbit" aria-hidden="true">
-                    <span className="hero-card-orbit-dot" />
-                  </span>
                   {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimiser, so next/image is a no-op here. */}
                   <img
                     src={PROFILE.photo}
