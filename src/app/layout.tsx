@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import { Teko } from "next/font/google";
 
 import { SiteFooter } from "@/components/SiteFooter";
@@ -14,7 +14,7 @@ import "./globals.css";
  * assets are served beneath it.
  *
  * `PROFILE.photo` already carries the base path (see `asset` in the data file),
- * so structured data joins it to the origin only — joining to `SITE_URL` would
+ * so structured data joins it to the origin only â€” joining to `SITE_URL` would
  * apply the prefix twice and point at a URL that does not exist.
  */
 const SITE_ORIGIN = "https://rajeshwarshingade.github.io";
@@ -24,8 +24,8 @@ const SITE_URL = `${SITE_ORIGIN}${BASE_PATH}`;
 /**
  * One family, one voice.
  *
- * Teko carries every piece of text on the page — name, headings, navigation,
- * buttons, labels and body prose — across its full 400–700 weight range. The
+ * Teko carries every piece of text on the page â€” name, headings, navigation,
+ * buttons, labels and body prose â€” across its full 400â€“700 weight range. The
  * condensed face is what gives the page its character, so splitting body copy
  * into a second, neutral family would soften the one thing that makes it
  * distinct. Body sizes are set a notch above the usual scale to keep Teko
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
   authors: [{ name: PROFILE.name }],
   creator: PROFILE.name,
   openGraph: {
-    title: `${PROFILE.name} — Tester`,
+    title: `${PROFILE.name} â€” Tester`,
     description:
       "Manual and website testing, clear bug reports, and UI/UX reviews that end in a concrete fix.",
     url: SITE_URL,
@@ -84,38 +84,38 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: `${PROFILE.name} — Tester`,
+    title: `${PROFILE.name} â€” Tester`,
     description:
-      "Manual testing, reproducible bug reports, and UI/UX review — the documents testing actually produces.",
+      "Manual testing, reproducible bug reports, and UI/UX review â€” the documents testing actually produces.",
   },
   robots: { index: true, follow: true },
   /*
-   * The rose files carry fresh names rather than `favicon.svg` / `icon-32.png`.
+   * The ring files carry fresh names rather than `favicon.svg` / `icon-32.png`.
    * Browsers cache favicons by URL and can keep an old icon for days; a new
    * filename is the only reliable way to make an update show up.
    */
   icons: {
     icon: [
-      { url: `${BASE_PATH}/rose-tab.svg`, type: "image/svg+xml" },
+      { url: `${BASE_PATH}/ring-tab.svg`, type: "image/svg+xml" },
       {
-        url: `${BASE_PATH}/rose-tab-32.png`,
+        url: `${BASE_PATH}/ring-tab-32.png`,
         sizes: "32x32",
         type: "image/png",
       },
       {
-        url: `${BASE_PATH}/rose-tab-192.png`,
+        url: `${BASE_PATH}/ring-tab-192.png`,
         sizes: "192x192",
         type: "image/png",
       },
     ],
     apple: [
       {
-        url: `${BASE_PATH}/rose-tab-apple.png`,
+        url: `${BASE_PATH}/ring-tab-apple.png`,
         sizes: "180x180",
         type: "image/png",
       },
     ],
-    shortcut: [{ url: `${BASE_PATH}/rose-tab.ico` }],
+    shortcut: [{ url: `${BASE_PATH}/ring-tab.ico` }],
   },
 };
 
@@ -130,7 +130,7 @@ export const viewport: Viewport = {
  * Structured data.
  *
  * The same facts a visitor can see, in a form a search engine can read. There
- * is no `sameAs` entry for a code host — LinkedIn is the only profile this page
+ * is no `sameAs` entry for a code host â€” LinkedIn is the only profile this page
  * points at.
  */
 const STRUCTURED_DATA = {
@@ -181,7 +181,7 @@ const STRUCTURED_DATA = {
     },
     {
       "@type": "WebSite",
-      name: `${PROFILE.name} — Tester Portfolio`,
+      name: `${PROFILE.name} â€” Tester Portfolio`,
       alternateName: [PROFILE.name, `${PROFILE.name} Portfolio`],
       url: SITE_URL,
     },
@@ -197,7 +197,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           type="application/ld+json"
-          // Static, build-time content from our own data file — there is no
+          // Static, build-time content from our own data file â€” there is no
           // user input anywhere in it, so it cannot contain markup to escape.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
         />
@@ -218,3 +218,4 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
+
