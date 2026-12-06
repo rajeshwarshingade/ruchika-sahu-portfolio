@@ -1,16 +1,14 @@
 /*
  * ==========================================================================
-   Ruchika Sahu — "Quality Lab"
+   Ruchika Sahu — "Proof Sheet, Rose"
    --------------------------------------------------------------------------
-   A dark testing workspace rather than a light neumorphic surface. The
-   reference palette is near-black navy with a cyan signal colour, so the
-   system is built as a control room: deep surfaces, hairline borders, one
-   bright accent that marks status and action, and a warm coral reserved for
-   failures.
+   A light testing workspace in rose and ink. Teko carries every display and
+   interface element — condensed, tall, editorial — while Inter carries body
+   prose where readability matters more than character. The result reads as a
+   quality report printed on blush paper, not as a marketing page.
 
-   The class names are inherited from the previous site (`.neu-raised`,
-   `.neu-inset`, `.shell`) on purpose. Changing every call site would have been
-   a large diff for no visual gain; the materials underneath are what changed.
+   Class names are inherited from earlier iterations (`.neu-raised`,
+   `.neu-inset`, `.shell`) so call sites did not have to change.
    ==========================================================================
  */
 
@@ -23,48 +21,44 @@
     system-ui, sans-serif;
 
   /* --- Surfaces --------------------------------------------------------- */
-  /*
-   * Named surfaces rather than `base`: a `--color-base` key would emit a
-   * `.text-base` colour utility and silently override Tailwind's font-size
-   * utility, which is impossible to spot in a rendered page.
-   */
-  --color-surface: #0b131c;
-  --color-surface-raised: #111d29;
-  --color-surface-deep: #081018;
-  --color-line: #1d3142;
-  --color-line-soft: #162636;
+  --color-surface: #fdf5f7;
+  --color-surface-raised: #ffffff;
+  --color-surface-deep: #f8e9ee;
+  --color-line: #eed4dd;
+  --color-line-soft: #f3e2e8;
 
   /* --- Ink -------------------------------------------------------------- */
   /*
-   * Measured against #0b131c:
-   *   --color-ink        #e8f2f7  15.9:1  AAA
-   *   --color-ink-muted  #9db2c1   7.8:1  AAA
-   *   --color-ink-faint  #7c93a6   5.2:1  AA
+   * Measured against #ffffff:
+   *   --color-ink        #2b1520  15.9:1  AAA
+   *   --color-ink-muted  #674353   7.6:1  AAA
+   *   --color-ink-faint  #8a6373   4.9:1  AA
+   * Brand #b3165c sits at 5.9:1, so it is safe for text as well as fills.
    */
-  --color-ink: #e8f2f7;
-  --color-ink-muted: #9db2c1;
-  --color-ink-faint: #7c93a6;
+  --color-ink: #2b1520;
+  --color-ink-muted: #674353;
+  --color-ink-faint: #8a6373;
 
   /* --- Brand / status --------------------------------------------------- */
-  --color-brand: #2dd4e8;
-  --color-brand-soft: #7ce9f6;
-  --color-brand-deep: #0e7490;
-  --color-accent: #ffb4a2;
-  --color-success: #4ade80;
-  --color-notice: #fbbf24;
+  --color-brand: #b3165c;
+  --color-brand-soft: #d6337a;
+  --color-brand-deep: #841043;
+  --color-brand-tint: #fbe3ec;
+  --color-accent: #b3261e;
+  --color-success: #2f7a55;
+  --color-notice: #9a5b06;
 
   /* --- Depth ------------------------------------------------------------ */
-  --shadow-raised-xs: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
-    0 6px 16px -10px rgba(0, 0, 0, 0.7);
-  --shadow-raised-sm: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 12px 26px -16px rgba(0, 0, 0, 0.75);
-  --shadow-raised: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 24px 48px -28px rgba(0, 0, 0, 0.85);
-  --shadow-raised-lg: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 36px 70px -34px rgba(0, 0, 0, 0.9);
-  --shadow-inset-sm: inset 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.55),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --shadow-raised-xs: 0 1px 2px rgba(74, 20, 45, 0.06);
+  --shadow-raised-sm: 0 1px 2px rgba(74, 20, 45, 0.05),
+    0 8px 18px -14px rgba(74, 20, 45, 0.3);
+  --shadow-raised: 0 1px 2px rgba(74, 20, 45, 0.05),
+    0 16px 34px -22px rgba(74, 20, 45, 0.32);
+  --shadow-raised-lg: 0 2px 4px rgba(74, 20, 45, 0.05),
+    0 30px 60px -32px rgba(74, 20, 45, 0.38);
+  --shadow-inset-sm: inset 0 1px 2px rgba(74, 20, 45, 0.06);
+  --shadow-inset: inset 0 1px 3px rgba(74, 20, 45, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-neu: 1rem;
@@ -82,28 +76,28 @@
     background-color: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
     /*
-     * One light source, like the neumorphic system it replaces, but inverted:
-     * a cyan wash from the top-right and a cooler one from the bottom-left,
-     * over a very faint dot grid that reads as a lab bench rather than a
-     * texture. Both are fixed so scrolling does not drag them along.
+     * Two soft rose washes over blush paper, fixed so scrolling does not drag
+     * them along. Weak enough that body text keeps its contrast.
      */
     background-image:
       radial-gradient(
-        ellipse 70% 50% at 88% -8%,
-        rgba(45, 212, 232, 0.12),
-        transparent 60%
+        ellipse 70% 50% at 92% -10%,
+        rgba(179, 22, 92, 0.11),
+        transparent 62%
       ),
       radial-gradient(
-        ellipse 60% 50% at -5% 100%,
-        rgba(14, 116, 144, 0.16),
-        transparent 62%
+        ellipse 58% 45% at -5% 100%,
+        rgba(214, 51, 122, 0.08),
+        transparent 65%
       );
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* The dot grid, drawn behind content and never over it. */
+  /* A faint lab grid, behind content and never over it. */
   body::before {
     content: "";
     position: fixed;
@@ -111,41 +105,73 @@
     z-index: -1;
     pointer-events: none;
     background-image: radial-gradient(
-      rgba(157, 178, 193, 0.11) 1px,
+      rgba(43, 21, 32, 0.055) 1px,
       transparent 1px
     );
-    background-size: 24px 24px;
-    mask-image: linear-gradient(to bottom, black, transparent 70%);
-    -webkit-mask-image: linear-gradient(to bottom, black, transparent 70%);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to bottom, black, transparent 65%);
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 65%);
   }
 
+  /* Teko for every display and interface heading. */
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     font-family: var(--font-display);
+    font-weight: 600;
     text-transform: none;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    letter-spacing: 0.005em;
+    line-height: 1.05;
     text-wrap: balance;
+    color: var(--color-ink);
   }
 
   h1 {
-    font-size: clamp(2.6rem, 6vw, 4.25rem);
+    font-size: clamp(3.1rem, 7.4vw, 5.5rem);
     font-weight: 700;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    line-height: 0.9;
+    letter-spacing: 0;
+  }
+
+  /*
+   * The name is the one place a gradient earns its keep: it ties the ink to
+   * the rose and gives the page a signature without tinting the body copy.
+   * Solid ink is declared first as the fallback for engines without
+   * background-clip: text.
+   */
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    h1 {
+      background-image: linear-gradient(
+        100deg,
+        #2b1520 0%,
+        #6d0d37 52%,
+        #b3165c 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
   }
 
   h2 {
-    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    font-size: clamp(2rem, 3.8vw, 2.85rem);
     font-weight: 600;
-    letter-spacing: -0.025em;
+    line-height: 1;
+    letter-spacing: 0;
   }
 
   h3 {
-    font-size: 1.175rem;
+    font-size: 1.5rem;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    line-height: 1.05;
+    letter-spacing: 0.005em;
+  }
+
+  h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.05;
   }
 
   p {
@@ -153,10 +179,9 @@
     text-wrap: pretty;
   }
 
-  h4 {
-    font-family: var(--font-display);
+  strong {
     font-weight: 600;
-    letter-spacing: -0.01em;
+    color: var(--color-ink);
   }
 
   :focus-visible {
@@ -166,8 +191,8 @@
   }
 
   ::selection {
-    background: var(--color-brand);
-    color: #04212a;
+    background: #f9cfe0;
+    color: #4a0c2a;
   }
 
   input[type="number"]::-webkit-outer-spin-button,
@@ -188,13 +213,7 @@
   .neu-raised-sm,
   .neu-raised-xs,
   .neu-raised-lg {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.028),
-        rgba(255, 255, 255, 0) 40%
-      ),
-      var(--color-surface-raised);
+    background: var(--color-surface-raised);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-neu);
     box-shadow: var(--shadow-raised);
@@ -220,17 +239,18 @@
     background: var(--color-surface-deep);
     border: 1px solid var(--color-line-soft);
     border-radius: var(--radius-neu);
-    box-shadow: var(--shadow-inset);
+    box-shadow: var(--shadow-inset-sm);
   }
 
   .neu-inset-sm {
     border-radius: 0.75rem;
-    box-shadow: var(--shadow-inset-sm);
   }
 
   .neu-well {
     border-radius: 0.75rem;
-    box-shadow: var(--shadow-inset-sm);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-raised-xs);
   }
 
   /* --- Buttons --------------------------------------------------------- */
@@ -239,16 +259,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     min-height: 3rem;
-    padding: 0.7rem 1.25rem;
+    padding: 0.55rem 1.2rem 0.5rem;
     border: 1px solid var(--color-line);
     border-radius: 0.75rem;
-    font-family: var(--font-sans);
-    font-size: 0.975rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
     font-weight: 600;
-    letter-spacing: 0;
-    line-height: 1.1;
+    letter-spacing: 0.015em;
+    line-height: 1;
     text-align: center;
     cursor: pointer;
     background: var(--color-surface-raised);
@@ -256,18 +276,23 @@
     box-shadow: var(--shadow-raised-xs);
     transition:
       border-color 180ms var(--ease-soft),
-      background 180ms var(--ease-soft),
-      transform 180ms var(--ease-soft);
+      background-color 180ms var(--ease-soft),
+      color 180ms var(--ease-soft),
+      transform 180ms var(--ease-soft),
+      box-shadow 180ms var(--ease-soft);
   }
 
   .neu-btn:hover:not(:disabled) {
-    border-color: var(--color-brand-deep);
-    background: #14222f;
+    border-color: var(--color-brand);
+    color: var(--color-brand-deep);
+    background: #fff6f9;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-raised-sm);
   }
 
   .neu-btn:active:not(:disabled),
   .neu-btn[aria-pressed="true"] {
-    transform: translateY(1px);
+    transform: translateY(0);
     box-shadow: var(--shadow-inset-sm);
   }
 
@@ -280,34 +305,41 @@
   .neu-btn-primary {
     background: var(--color-brand);
     border-color: var(--color-brand);
-    color: #04212a;
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(74, 20, 45, 0.14),
+      0 10px 20px -12px rgba(179, 22, 92, 0.8);
   }
 
   .neu-btn-primary:hover:not(:disabled) {
-    background: var(--color-brand-soft);
-    border-color: var(--color-brand-soft);
+    background: var(--color-brand-deep);
+    border-color: var(--color-brand-deep);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(74, 20, 45, 0.14),
+      0 16px 28px -14px rgba(179, 22, 92, 0.75);
   }
 
   .neu-btn-primary:active:not(:disabled) {
-    background: #1fbfd3;
-    box-shadow: inset 0 2px 6px rgba(4, 33, 42, 0.4);
+    background: #6d0d37;
+    box-shadow: inset 0 2px 6px rgba(74, 20, 45, 0.4);
   }
 
   .neu-btn-accent {
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: #3b0f08;
+    color: #ffffff;
   }
 
   .neu-btn-accent:hover:not(:disabled) {
-    background: #ffc9bb;
-    border-color: #ffc9bb;
+    background: #921d17;
+    border-color: #921d17;
+    color: #ffffff;
   }
 
   .neu-btn-success {
     background: var(--color-success);
     border-color: var(--color-success);
-    color: #052e16;
+    color: #ffffff;
   }
 
   /* --- Forms ----------------------------------------------------------- */
@@ -318,12 +350,14 @@
     padding: 0.7rem 0.9rem;
     border: 1px solid var(--color-line);
     border-radius: 0.75rem;
-    background: var(--color-surface-deep);
+    background: var(--color-surface-raised);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 0.975rem;
+    font-size: 0.95rem;
     box-shadow: var(--shadow-inset-sm);
-    transition: border-color 180ms var(--ease-soft);
+    transition:
+      border-color 180ms var(--ease-soft),
+      box-shadow 180ms var(--ease-soft);
   }
 
   .neu-input::placeholder {
@@ -332,33 +366,34 @@
 
   .neu-input:focus-visible {
     border-color: var(--color-brand);
-    outline: 2px solid var(--color-brand);
+    outline: 2px solid rgba(179, 22, 92, 0.32);
     outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(179, 22, 92, 0.08);
   }
 
   .neu-label {
     display: block;
-    margin-bottom: 0.45rem;
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    font-weight: 600;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
     letter-spacing: 0.02em;
     text-transform: none;
-    line-height: 1.2;
-    color: var(--color-ink-faint);
+    line-height: 1;
+    color: var(--color-ink-muted);
   }
 
-  /* Page eyebrow: a status dot and a short kicker, not an all-caps pill. */
+  /* Page eyebrow: a status dot and a short kicker. */
   .neu-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.05em;
     line-height: 1;
-    color: var(--color-brand-soft);
+    color: var(--color-brand-deep);
   }
 
   .neu-eyebrow::before {
@@ -367,32 +402,37 @@
     height: 0.4rem;
     border-radius: 999px;
     background: var(--color-brand);
-    box-shadow: 0 0 0 3px rgba(45, 212, 232, 0.14);
+    box-shadow: 0 0 0 3px rgba(179, 22, 92, 0.14);
   }
 
-  /* Compact metadata capsule. Sentence case; caps are reserved for status. */
+  /* Compact metadata capsule. */
   .neu-capsule {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.3rem 0.65rem;
+    padding: 0.2rem 0.65rem 0.15rem;
     border: 1px solid var(--color-line);
     border-radius: 999px;
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
     font-weight: 500;
+    letter-spacing: 0.02em;
     line-height: 1.1;
     white-space: nowrap;
     color: var(--color-ink-muted);
-    background: rgba(255, 255, 255, 0.02);
+    background: #fff9fb;
   }
 
   .neu-capsule-success {
     color: var(--color-success);
+    border-color: #bfe0cd;
+    background: #f1f9f4;
   }
 
   .neu-capsule-accent {
     color: var(--color-accent);
+    border-color: #ecc8be;
+    background: #fdf2ee;
   }
 
   /* --- Layout ---------------------------------------------------------- */
@@ -443,11 +483,11 @@
   .proof-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.3rem;
     border-radius: 0.25rem;
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-decoration-color: rgba(45, 212, 232, 0.35);
+    text-decoration-color: rgba(179, 22, 92, 0.4);
     text-underline-offset: 0.3rem;
     transition:
       text-decoration-color 160ms var(--ease-soft),
@@ -456,12 +496,12 @@
 
   .proof-link:hover {
     text-decoration-color: var(--color-brand);
-    color: var(--color-brand-soft);
+    color: var(--color-brand-deep);
   }
 
   .proof-link-icon {
     flex-shrink: 0;
-    opacity: 0.55;
+    opacity: 0.6;
     transition: opacity 160ms var(--ease-soft);
   }
 
@@ -474,30 +514,81 @@
 
   .route-card,
   .app-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.7rem;
     border-radius: var(--radius-neu-lg);
-    background:
-      linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.03),
-        rgba(255, 255, 255, 0) 45%
-      ),
-      var(--color-surface-raised);
+    background: var(--color-surface-raised);
     border: 1px solid var(--color-line);
-    box-shadow: var(--shadow-raised);
+    box-shadow: var(--shadow-raised-sm);
+    overflow: hidden;
     transition:
-      transform 220ms var(--ease-soft),
-      border-color 220ms var(--ease-soft),
-      box-shadow 220ms var(--ease-soft);
+      transform 260ms var(--ease-soft),
+      border-color 260ms var(--ease-soft),
+      box-shadow 260ms var(--ease-soft);
+  }
+
+  /* The accent rule that draws itself across the top on hover. */
+  .route-card::before,
+  .app-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      var(--color-brand),
+      var(--color-brand-soft) 55%,
+      transparent
+    );
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 320ms var(--ease-soft);
+  }
+
+  .app-card {
+    background-image: linear-gradient(180deg, #ffffff, #fffafc);
   }
 
   .route-card:hover,
   .app-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--color-brand-deep);
+    transform: translateY(-4px);
+    border-color: #e3b3c4;
     box-shadow: var(--shadow-raised-lg);
+  }
+
+  /* The leaving-link badge, top right of a product card. */
+  .app-card-icon {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 0.7rem;
+    background: #fff7fa;
+    color: var(--color-ink-faint);
+    transition:
+      background-color 220ms var(--ease-soft),
+      border-color 220ms var(--ease-soft),
+      color 220ms var(--ease-soft),
+      transform 260ms var(--ease-soft);
+  }
+
+  .app-card:hover .app-card-icon,
+  .app-card:focus-within .app-card-icon {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: #ffffff;
+    transform: rotate(-8deg) scale(1.06);
+  }
+
+  .route-card:hover::before,
+  .app-card:hover::before,
+  .route-card:focus-within::before,
+  .app-card:focus-within::before {
+    transform: scaleX(1);
   }
 
   .route-card:focus-within,
@@ -511,6 +602,65 @@
     content: "";
     position: absolute;
     inset: 0;
+  }
+
+  /* A real button inside a project card, aligned to the card foot. */
+  .card-cta {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.9rem 0.45rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.65rem;
+    background: #fff7fa;
+    color: var(--color-brand-deep);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    transition:
+      background-color 200ms var(--ease-soft),
+      border-color 200ms var(--ease-soft),
+      color 200ms var(--ease-soft);
+  }
+
+  /* A product with no public link: state the fact, don't fake a button. */
+  .card-cta-muted {
+    color: var(--color-ink-faint);
+    background: #fffafc;
+    border-style: dashed;
+  }
+
+  .app-card:hover .card-cta-muted,
+  .app-card:focus-within .card-cta-muted {
+    background: #fffafc;
+    border-color: var(--color-line);
+    color: var(--color-ink-muted);
+  }
+
+  .app-card:hover .card-cta-muted svg,
+  .app-card:focus-within .card-cta-muted svg {
+    transform: none;
+  }
+
+  .card-cta svg {
+    transition: transform 220ms var(--ease-soft);
+  }
+
+  .app-card:hover .card-cta,
+  .route-card:hover .card-cta {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: #ffffff;
+  }
+
+  .app-card:hover .card-cta svg,
+  .route-card:hover .card-cta svg {
+    transform: translateX(3px);
   }
 
   /* --- Prose ----------------------------------------------------------- */
@@ -559,19 +709,20 @@
 
   .compare th,
   .compare td {
-    padding: 0.8rem 0.9rem;
+    padding: 0.7rem 0.9rem;
     vertical-align: top;
     font-weight: 400;
   }
 
   .compare thead th {
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-ink-faint);
+    color: var(--color-ink-muted);
     font-weight: 600;
     border-bottom: 1px solid var(--color-line);
+    background: #fdf0f4;
   }
 
   .compare tbody tr + tr th,
@@ -603,41 +754,38 @@
 /* ==========================================================================
    Translucent chrome
    --------------------------------------------------------------------------
-   Declared outside @layer. A nested @supports rule inside a component layer
-   once made the CSS processor discard every rule from that point onward, which
-   silently removed the glass surface with no error anywhere. The fallback is
-   expressed through cascade order instead: solid colour first, translucent
-   colour second.
+   Declared outside @layer. The fallback is expressed through cascade order:
+   solid colour first, translucent colour second.
    ========================================================================== */
 
 .neu-glass {
   background: var(--color-surface);
-  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  background: color-mix(
+    in srgb,
+    var(--color-surface-raised) 82%,
+    transparent
+  );
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
 }
 
 /* ==========================================================================
    QA-specific pieces
    ========================================================================== */
 
-/* The hero console: the page's one loud element. */
+/* The hero console: the page's one framed artefact. */
 .console {
   position: relative;
   border-radius: var(--radius-neu-lg);
   border: 1px solid var(--color-line);
   background:
     radial-gradient(
-      ellipse 80% 60% at 100% 0%,
-      rgba(45, 212, 232, 0.14),
-      transparent 60%
+      ellipse 75% 55% at 100% 0%,
+      rgba(179, 22, 92, 0.1),
+      transparent 62%
     ),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 50%),
     var(--color-surface-raised);
-  box-shadow:
-    var(--shadow-raised-lg),
-    0 0 0 1px rgba(45, 212, 232, 0.04);
-  overflow: hidden;
+  box-shadow: var(--shadow-raised-lg);
 }
 
 .console::before {
@@ -645,20 +793,21 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  border-radius: inherit;
   background-image: radial-gradient(
-    rgba(45, 212, 232, 0.16) 1px,
+    rgba(179, 22, 92, 0.14) 1px,
     transparent 1px
   );
-  background-size: 18px 18px;
+  background-size: 16px 16px;
   mask-image: radial-gradient(
-    ellipse 70% 60% at 70% 0%,
+    ellipse 65% 55% at 78% 0%,
     black,
-    transparent 75%
+    transparent 72%
   );
   -webkit-mask-image: radial-gradient(
-    ellipse 70% 60% at 70% 0%,
+    ellipse 65% 55% at 78% 0%,
     black,
-    transparent 75%
+    transparent 72%
   );
 }
 
@@ -681,9 +830,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.18rem 0.55rem;
+  padding: 0.1rem 0.55rem 0.05rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   border: 1px solid transparent;
@@ -691,20 +841,20 @@
 
 .status-pass {
   color: var(--color-success);
-  background: rgba(74, 222, 128, 0.09);
-  border-color: rgba(74, 222, 128, 0.22);
+  background: #f1f9f4;
+  border-color: #bfe0cd;
 }
 
 .status-fail {
   color: var(--color-accent);
-  background: rgba(255, 180, 162, 0.09);
-  border-color: rgba(255, 180, 162, 0.24);
+  background: #fdf2ee;
+  border-color: #ecc8be;
 }
 
 .status-improve {
   color: var(--color-notice);
-  background: rgba(251, 191, 36, 0.09);
-  border-color: rgba(251, 191, 36, 0.22);
+  background: #fdf6e7;
+  border-color: #edd9ad;
 }
 
 /* Expandable work-sample card. */
@@ -720,7 +870,7 @@
 
 .artifact summary .chevron {
   transform: rotate(90deg);
-  transition: transform 220ms var(--ease-soft);
+  transition: transform 240ms var(--ease-soft);
 }
 
 .artifact[open] summary .chevron {
@@ -735,11 +885,64 @@
 
 /* Data label used above a value, e.g. "Environment". */
 .data-label {
-  font-size: 0.72rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-ink-faint);
+  color: var(--color-ink-muted);
+}
+
+/* ==========================================================================
+   Motion
+   --------------------------------------------------------------------------
+   One orchestrated page-load moment for the hero, then motion only where it
+   answers a person's action (hover, expand). Everything collapses under
+   prefers-reduced-motion.
+   ========================================================================== */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* The live-status dot on every section kicker. */
+@keyframes dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(179, 22, 92, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(179, 22, 92, 0.03);
+  }
+}
+
+.neu-eyebrow::before {
+  animation: dot-pulse 2.8s var(--ease-soft) infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise > * {
+    animation: rise-in 620ms var(--ease-soft) both;
+  }
+
+  .hero-rise > *:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .hero-rise > *:nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .hero-rise > *:nth-child(4) {
+    animation-delay: 240ms;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

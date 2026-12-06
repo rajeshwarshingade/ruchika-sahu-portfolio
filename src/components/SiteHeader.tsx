@@ -33,7 +33,7 @@ export function SiteHeader() {
             <Target size={22} weight="bold" />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-lg font-semibold tracking-tight text-ink">
+            <span className="block font-display text-xl font-semibold leading-tight tracking-tight text-ink">
               {PROFILE.name}
             </span>
             <span className="block text-xs font-medium text-ink-muted">
@@ -55,7 +55,7 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className="neu-btn !min-h-0 !border-transparent !bg-transparent !px-2.5 !py-2 text-sm !shadow-none hover:!border-line hover:!bg-white/[0.03] lg:!px-3"
+              className="neu-btn !min-h-0 !border-transparent !bg-transparent !px-2.5 !py-2 !shadow-none hover:!border-line hover:!bg-brand-tint/60 lg:!px-3"
             >
               {link.label}
             </Link>

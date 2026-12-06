@@ -29,7 +29,7 @@ export function Section({
     <section id={id} className="shell scroll-mt-28 py-12">
       <div className="flex flex-col gap-3">
         <p className="neu-eyebrow w-fit">{eyebrow}</p>
-        <h2 className="text-2xl sm:text-3xl">{title}</h2>
+        <h2>{title}</h2>
         {intro && (
           <p className="max-w-2xl leading-relaxed text-ink-muted">{intro}</p>
         )}

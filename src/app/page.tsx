@@ -350,13 +350,13 @@ export default function HomePage() {
                   </span>
                 </div>
 
-                <span className="text-sm font-medium text-brand-soft">
+                <span className="text-sm font-semibold text-brand-deep">
                   Open the sample
                 </span>
               </summary>
 
               <div className="border-t border-line px-6 pb-6 pt-5 sm:px-7 sm:pb-7">
-                <p className="mb-5 rounded-lg border border-line-soft bg-surface-deep px-3.5 py-2.5 text-xs leading-relaxed text-ink-faint">
+                <p className="mb-5 rounded-lg border border-line-soft bg-surface-deep px-3.5 py-2.5 text-sm leading-relaxed text-ink-muted">
                   {artifact.note}
                 </p>
 
@@ -382,39 +382,69 @@ export default function HomePage() {
         intro={PROJECTS_INTRO}
       >
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {PROJECTS.map((project) => {
+          {PROJECTS.map((project, index) => {
             const body = (
               <>
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-xl">{project.name}</h3>
-                  {project.href && (
-                    <span className="neu-well grid size-9 shrink-0 place-items-center text-ink-faint transition-colors group-hover:text-brand">
-                      <ExternalLink size={16} weight="bold" />
+                {/* Card rail: a sequence number and the product type. */}
+                <div className="flex items-center justify-between gap-3 border-b border-line-soft px-6 py-3">
+                  <span className="flex items-center gap-2">
+                    <span
+                      className="size-1.5 rounded-full bg-brand/70"
+                      aria-hidden="true"
+                    />
+                    <span className="data-label">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                  )}
+                  </span>
+                  <span className="neu-capsule !py-1">{project.kind}</span>
                 </div>
 
-                <span className="neu-capsule w-fit">{project.kind}</span>
+                <div className="flex flex-1 flex-col gap-4 p-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-2xl leading-none">{project.name}</h3>
+                    {project.href && (
+                      <span className="app-card-icon shrink-0" aria-hidden="true">
+                        <ExternalLink size={16} weight="bold" />
+                      </span>
+                    )}
+                  </div>
 
-                <p className="leading-relaxed text-ink-muted">{project.blurb}</p>
+                  <p className="text-sm leading-relaxed text-ink-muted">
+                    {project.blurb}
+                  </p>
 
-                <div className="mt-auto pt-4">
-                  <p className="data-label">What I check</p>
-                  <ul className="mt-2.5 flex flex-col gap-2">
-                    {project.checks.map((check) => (
-                      <li
-                        key={check}
-                        className="flex gap-2.5 text-sm leading-relaxed text-ink-muted"
-                      >
-                        <Check
-                          size={14}
-                          weight="bold"
-                          className="mt-1 shrink-0 text-brand"
-                        />
-                        {check}
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="mt-auto pt-1">
+                    <p className="data-label">What I check</p>
+                    <ul className="mt-2.5 flex flex-col gap-2">
+                      {project.checks.map((check) => (
+                        <li
+                          key={check}
+                          className="flex gap-2.5 text-sm leading-relaxed text-ink-muted"
+                        >
+                          <Check
+                            size={14}
+                            weight="bold"
+                            className="mt-1 shrink-0 text-brand"
+                          />
+                          {check}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-1 border-t border-line-soft pt-4">
+                    {project.href ? (
+                      <span className="card-cta">
+                        Visit live site
+                        <ExternalLink size={15} weight="bold" />
+                      </span>
+                    ) : (
+                      <span className="card-cta card-cta-muted">
+                        Demo on request
+                        <Eye size={15} weight="bold" />
+                      </span>
+                    )}
+                  </div>
                 </div>
               </>
             );
@@ -425,13 +455,15 @@ export default function HomePage() {
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="app-card group relative p-6 focus-visible:outline-2"
-                aria-label={`${project.name} — open the live product`}
+                className="app-card group flex flex-col gap-0 focus-visible:outline-2"
               >
                 {body}
               </a>
             ) : (
-              <article key={project.slug} className="app-card p-6">
+              <article
+                key={project.slug}
+                className="app-card flex flex-col gap-0"
+              >
                 {body}
               </article>
             );
@@ -501,7 +533,7 @@ export default function HomePage() {
                       )}
                     </p>
                     {entry.note && (
-                      <p className="mt-1 text-sm leading-relaxed text-ink-faint">
+                      <p className="mt-1 text-sm leading-relaxed text-ink-muted">
                         {entry.note}
                       </p>
                     )}

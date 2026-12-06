@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Teko } from "next/font/google";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -24,15 +24,17 @@ const SITE_URL = `${SITE_ORIGIN}${BASE_PATH}`;
 /**
  * Two families, each with a clear job.
  *
- * Space Grotesk carries headings and the name: geometric, slightly technical,
- * and distinct from the rounded display faces most portfolios reach for. Inter
- * carries body copy and controls, where neutrality is the point. Neither is a
- * default pairing, and the contrast between them is deliberate.
+ * Teko carries every display and interface element — name, headings, nav,
+ * buttons, labels — with the full 400–700 weight range the condensed face
+ * offers. Inter carries body prose, where a narrow face at paragraph length
+ * would start to cost reading speed. The contrast is the point: Teko is tall
+ * and condensed, Inter is neutral and open.
  */
-const heading = Space_Grotesk({
+const heading = Teko({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 const body = Inter({
@@ -98,7 +100,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b131c",
+  themeColor: "#fdf5f7",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

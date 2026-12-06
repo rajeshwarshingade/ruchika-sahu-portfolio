@@ -1,13 +1,13 @@
-﻿/**
+/**
  * Everything on the site, in one file.
  *
- * A tester's portfolio rather than a rÃ©sumÃ© rendered as a web page. The
- * rÃ©sumÃ© lists duties; this page has to answer the two questions a hiring
+ * A tester's portfolio rather than a résumé rendered as a web page. The
+ * résumé lists duties; this page has to answer the two questions a hiring
  * manager actually has:
  *
  *   1. Can she find the problems a real user would hit, and describe them so a
  *      developer can fix them without a meeting?
- *   2. Is the report trustworthy â€” does it say what was checked, what was not,
+ *   2. Is the report trustworthy — does it say what was checked, what was not,
  *      and what the evidence is?
  *
  * So the page leads with what testing she does, shows the documents that
@@ -31,7 +31,7 @@ export const asset = (path: string) => `${BASE_PATH}${path}`;
 export const PROFILE = {
   name: "Ruchika Sahu",
   /** The single label used in metadata and structured data. */
-  role: "Tester â€” Manual & UI/UX",
+  role: "Tester — Manual & UI/UX",
   /**
    * The two identities, in priority order.
    *
@@ -42,7 +42,7 @@ export const PROFILE = {
   roles: ["Tester", "UI/UX Reviewer"] as const,
   /** Used in <title> and the meta description. */
   title:
-    "Ruchika Sahu | Tester â€” Manual Testing, Bug Reporting, UI/UX Review",
+    "Ruchika Sahu | Tester — Manual Testing, Bug Reporting, UI/UX Review",
   /**
    * One sentence that names the outcome, not the tool list.
    *
@@ -51,7 +51,7 @@ export const PROFILE = {
    * the expected result is stated, and the finding comes with a fix.
    */
   headline:
-    "I test websites and apps by hand â€” the flows, forms and journeys a real person takes â€” then report what breaks with steps anyone can reproduce.",
+    "I test websites and apps by hand — the flows, forms and journeys a real person takes — then report what breaks with steps anyone can reproduce.",
   tagline:
     "Manual testing, bug reports a developer can act on, and a second pair of eyes on the interface.",
   location: {
@@ -97,7 +97,7 @@ export const ABOUT = {
   paragraphs: [
     "I am a BCA student and a Tester at SmallTown Studio, where I test websites and applications by hand. That means opening the screens a real person opens, following the flows they follow, and checking the links, forms, navigation and edge cases against what the feature is supposed to do.",
     "When something breaks, I write it up so it can be fixed without a conversation: the environment, the exact steps, what should have happened, what actually happened, and a screenshot. I also review layouts for readability, consistency and ease of use, because a feature can pass every functional check and still be hard to use.",
-    "I use AI assistants to draft test cases, brainstorm scenarios and tighten documentation â€” then verify the output myself and keep sensitive information out of the prompt. The tool speeds up the first draft; the judgement about whether it is right is still mine.",
+    "I use AI assistants to draft test cases, brainstorm scenarios and tighten documentation — then verify the output myself and keep sensitive information out of the prompt. The tool speeds up the first draft; the judgement about whether it is right is still mine.",
   ],
   /** The three-at-a-glance tiles under the about copy. */
   facts: [
@@ -120,7 +120,7 @@ export type Experience = {
   name: string;
   /** Left-aligned date range. */
   period: string;
-  /** Capsule label â€” the type of work, not the employer. */
+  /** Capsule label — the type of work, not the employer. */
   kind: string;
   blurb: string;
   /** Concrete things done. The part that gets read. */
@@ -132,14 +132,14 @@ export type Experience = {
 
 export const EXPERIENCE: Experience[] = [
   {
-    title: "Tester â€” SmallTown Studio",
+    title: "Tester — SmallTown Studio",
     name: "SmallTown Studio",
-    period: "2025 â€” Present",
+    period: "2025 — Present",
     kind: "Tester",
     blurb:
       "Hands-on testing of the studio's websites and apps, from the first navigation click to the last form field, with the findings written up for the team that fixes them.",
     points: [
-      "Test websites and apps end to end â€” navigation, links, forms and the journeys a real user takes â€” against the behaviour the feature is meant to have.",
+      "Test websites and apps end to end — navigation, links, forms and the journeys a real user takes — against the behaviour the feature is meant to have.",
       "Record what breaks with steps to reproduce, expected and actual results, and screenshots, so a developer can act on the report without a call.",
       "Review layouts for readability, consistency and ease of use, and suggest practical changes rather than listing complaints.",
       "Share observations with the team, follow up on fixes and re-test the affected areas when a change lands.",
@@ -233,7 +233,7 @@ export const SOFT_SKILLS = {
     {
       title: "Attention to detail",
       blurb:
-        "Spotting the small inconsistency â€” a link that goes nowhere, a label that changes case, an error message that never appears.",
+        "Spotting the small inconsistency — a link that goes nowhere, a label that changes case, an error message that never appears.",
       items: ["Detail", "Consistency", "Patience"],
     },
     {
@@ -269,7 +269,7 @@ export const EDUCATION: EducationEntry[] = [
   {
     title: "Bachelor of Computer Applications (BCA)",
     institution: "Abhyuday University",
-    period: "2024 â€” 2027",
+    period: "2024 — 2027",
     result: "Pursuing",
     place: "Khargone",
     note: "The degree running alongside the testing work.",
@@ -279,21 +279,21 @@ export const EDUCATION: EducationEntry[] = [
     title: "Diploma in Computer Applications (DCA)",
     institution:
       "Makhanlal Chaturvedi National University of Journalism & Communication",
-    period: "2024 â€” 2025",
+    period: "2024 — 2025",
     result: "63%",
     place: "Bhopal",
   },
   {
     title: "Class XII",
     institution: "Khalsa Academy Higher Secondary School",
-    period: "2022 â€” 2023",
+    period: "2022 — 2023",
     result: "53%",
     place: "Zirniya",
   },
   {
     title: "Class X",
     institution: "Zirniya Public High School",
-    period: "2020 â€” 2021",
+    period: "2020 — 2021",
     result: "42%",
     place: "Zirniya",
   },
@@ -309,14 +309,14 @@ export const TRAINING = {
     "What is being learned now, kept separate from the qualification so the two are not read as the same claim.",
   items: [
     {
-      title: "BCA coursework â€” programming and computer applications",
+      title: "BCA coursework — programming and computer applications",
       org: "Abhyuday University",
-      period: "2024 â€” 2027",
+      period: "2024 — 2027",
     },
     {
-      title: "AI-assisted testing â€” drafting cases, then verifying them",
+      title: "AI-assisted testing — drafting cases, then verifying them",
       org: "Self-directed practice",
-      period: "2025 â€” Present",
+      period: "2025 — Present",
     },
   ],
 } as const;
@@ -332,14 +332,14 @@ export const ACHIEVEMENTS = {
   blurb: "Academic and work record during the degree.",
   items: [
     {
-      period: "2025 â€” Present",
+      period: "2025 — Present",
       title: "Testing live products at SmallTown Studio",
       context: "Work",
       detail:
         "Moved from practising test cases to testing websites and apps that real people use, and reporting findings the team acts on.",
     },
     {
-      period: "2024 â€” 2025",
+      period: "2024 — 2025",
       title: "Completed the DCA",
       context: "Qualification",
       detail:
@@ -390,7 +390,7 @@ export const ROUTES: Route[] = [
     id: "work",
     title: "Reviewing my work",
     blurb:
-      "A bug report, a test-case matrix and a UI review â€” the documents testing actually produces.",
+      "A bug report, a test-case matrix and a UI review — the documents testing actually produces.",
     href: "#work",
     action: "See work samples",
   },
@@ -426,7 +426,7 @@ export const CAPABILITIES: Capability[] = [
       "I open the app, follow the navigation, fill the forms, submit them, go " +
       "back, and try the path a hurried user actually takes. A feature passes " +
       "only when it behaves the way it was meant to on the screen a real person " +
-      "sees â€” not just in the happy path the developer tested.",
+      "sees — not just in the happy path the developer tested.",
     tools: [
       "Manual Testing",
       "Website Testing",
@@ -440,7 +440,7 @@ export const CAPABILITIES: Capability[] = [
     slug: "bugs",
     title: "Bug reports a developer can act on",
     summary:
-      "Steps to reproduce, expected versus actual, and the evidence â€” written so the fix does not need a meeting.",
+      "Steps to reproduce, expected versus actual, and the evidence — written so the fix does not need a meeting.",
     detail:
       "A bug report is a handover. I record the environment, the shortest set " +
       "of steps that reproduces the problem, what should have happened, what " +
@@ -483,7 +483,7 @@ export const CAPABILITIES: Capability[] = [
     detail:
       "Testing is a conversation with the people building the thing. I share " +
       "observations in plain language, separate a blocker from a nitpick, and " +
-      "re-test the affected areas once a fix lands â€” because a bug marked " +
+      "re-test the affected areas once a fix lands — because a bug marked " +
       "closed without a re-check is a bug waiting to come back.",
     tools: ["Communication", "Prioritisation", "Follow-up", "Regression Re-testing"],
     proof: { label: "How I test", href: "#process" },
@@ -513,8 +513,8 @@ export const PROCESS: ProcessStep[] = [
   {
     title: "Record",
     detail:
-      "Anything unexpected is captured immediately â€” steps, environment, " +
-      "expected, actual, screenshot â€” while it is still reproducible. A bug " +
+      "Anything unexpected is captured immediately — steps, environment, " +
+      "expected, actual, screenshot — while it is still reproducible. A bug " +
       "written from memory is a bug half lost.",
   },
   {
@@ -535,7 +535,7 @@ export const PROCESS: ProcessStep[] = [
 
 export const WORK_INTRO =
   "Three examples of the documents testing produces: a bug report, a test-case " +
-  "matrix and a UI review. They are worked samples, labelled as such â€” the " +
+  "matrix and a UI review. They are worked samples, labelled as such — the " +
   "point is the format and the reasoning, not a claim about a live defect.";
 
 /**
@@ -572,7 +572,7 @@ export type Artifact = {
 export const ARTIFACTS: Artifact[] = [
   {
     slug: "bug-report",
-    kind: "Bug report Â· sample",
+    kind: "Bug report · sample",
     title: "Sign-up form accepts an invalid email",
     summary:
       "How I document a defect: the environment, the shortest reproduction, the expected result beside the actual one, and the evidence attached.",
@@ -589,7 +589,7 @@ export const ARTIFACTS: Artifact[] = [
           { label: "Status", value: "Open" },
           {
             label: "Environment",
-            value: "Chrome 131 Â· Android 14 Â· 390 Ã— 844",
+            value: "Chrome 131 · Android 14 · 390 × 844",
           },
         ],
       },
@@ -598,8 +598,8 @@ export const ARTIFACTS: Artifact[] = [
         title: "Steps to reproduce",
         items: [
           "Open the sign-up page.",
-          "Enter â€œruchika@â€ in the Email field.",
-          "Tap â€œCreate accountâ€.",
+          "Enter “ruchika@” in the Email field.",
+          "Tap “Create account”.",
           "Watch the validation on the field and on submit.",
         ],
       },
@@ -610,7 +610,7 @@ export const ARTIFACTS: Artifact[] = [
           {
             label: "Expected",
             value:
-              "An inline error under the field â€” â€œEnter a valid email addressâ€ â€” and the form does not submit.",
+              "An inline error under the field — “Enter a valid email address” — and the form does not submit.",
           },
           {
             label: "Actual",
@@ -641,7 +641,7 @@ export const ARTIFACTS: Artifact[] = [
   },
   {
     slug: "test-matrix",
-    kind: "Test cases Â· sample",
+    kind: "Test cases · sample",
     title: "The matrix I run before calling a build testable",
     summary:
       "A compact checklist across navigation, forms, empty states and mobile layout, with the result of each check recorded rather than assumed.",
@@ -707,16 +707,16 @@ export const ARTIFACTS: Artifact[] = [
         type: "list",
         title: "How the result is recorded",
         items: [
-          "Pass â€” the expected behaviour was observed on the tested environment.",
-          "Fail â€” the actual behaviour differs; a bug report is linked.",
-          "Improve â€” it works, but a usability change would make it clearer.",
+          "Pass — the expected behaviour was observed on the tested environment.",
+          "Fail — the actual behaviour differs; a bug report is linked.",
+          "Improve — it works, but a usability change would make it clearer.",
         ],
       },
     ],
   },
   {
     slug: "ui-review",
-    kind: "UI/UX review Â· sample",
+    kind: "UI/UX review · sample",
     title: "A page review, written as fixes",
     summary:
       "Observations on layout, readability and consistency, each paired with a concrete change and a severity so the team can decide what to do first.",
@@ -736,7 +736,7 @@ export const ARTIFACTS: Artifact[] = [
           [
             "Medium",
             "Body text runs the full width of a wide screen, well past a comfortable line length.",
-            "Cap the prose measure around 65â€“75 characters and let the surrounding space breathe.",
+            "Cap the prose measure around 65–75 characters and let the surrounding space breathe.",
           ],
           [
             "Medium",
@@ -795,7 +795,7 @@ export type Project = {
 };
 
 export const PROJECTS_INTRO =
-  "The apps, dashboards and storefronts from the studio's portfolio â€” the " +
+  "The apps, dashboards and storefronts from the studio's portfolio — the " +
   "things the manual testing is done on. Each card lists what I actually " +
   "check, so the claim can be read against the product behind the link.";
 
@@ -803,7 +803,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "velo-track",
     name: "VELO TRACK",
-    kind: "Android app Â· Web app",
+    kind: "Android app · Web app",
     blurb:
       "An offline cycling log with several rides per day, a one-line food diary and shareable cards. No account, no GPS, no network calls.",
     checks: [
@@ -819,7 +819,7 @@ export const PROJECTS: Project[] = [
     name: "StudyFlow",
     kind: "Android app",
     blurb:
-      "A focus timer and weekly timetable that records the study sessions that happened â€” and the ones that were missed, with the reason.",
+      "A focus timer and weekly timetable that records the study sessions that happened — and the ones that were missed, with the reason.",
     checks: [
       "Timer accuracy while the app is backgrounded or the screen locks",
       "Weekly timetable and subject-level totals adding up",
@@ -831,7 +831,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "kiranatrack",
     name: "KiranaTrack",
-    kind: "Android app Â· Web app",
+    kind: "Android app · Web app",
     blurb:
       "Billing, stock and expiry tracking for a kirana store, with reorder suggestions read from the shop's own sales numbers.",
     checks: [
