@@ -36,6 +36,7 @@ import {
   User,
 } from "@/components/Icons";
 import { ProofLink } from "@/components/ProofLink";
+import { QaLab } from "@/components/QaLab";
 import { Section } from "@/components/Section";
 import { SocialLink } from "@/components/SocialLink";
 
@@ -469,6 +470,16 @@ export default function HomePage() {
             );
           })}
         </div>
+      </Section>
+
+      {/* ---- QA Lab ---- */}
+      <Section
+        id="qa-lab"
+        eyebrow="QA lab"
+        title="How a defect moves"
+        intro="Testing is a loop, not a pass or fail at the end. Turn the wheel from detection through to prevention, then open a product to see the failure modes it is checked for."
+      >
+        <QaLab />
       </Section>
 
       {/* ---- Process ---- */}

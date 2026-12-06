@@ -17,6 +17,7 @@ const LINKS = [
   { label: "What I do", href: "/#capabilities" },
   { label: "Work", href: "/#work" },
   { label: "Projects", href: "/#projects" },
+  { label: "QA lab", href: "/#qa-lab" },
   { label: "Contact", href: "/#contact" },
 ];
 

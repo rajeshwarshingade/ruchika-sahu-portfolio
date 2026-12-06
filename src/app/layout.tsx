@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Teko } from "next/font/google";
+import { Teko } from "next/font/google";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -22,25 +22,20 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const SITE_URL = `${SITE_ORIGIN}${BASE_PATH}`;
 
 /**
- * Two families, each with a clear job.
+ * One family, one voice.
  *
- * Teko carries every display and interface element — name, headings, nav,
- * buttons, labels — with the full 400–700 weight range the condensed face
- * offers. Inter carries body prose, where a narrow face at paragraph length
- * would start to cost reading speed. The contrast is the point: Teko is tall
- * and condensed, Inter is neutral and open.
+ * Teko carries every piece of text on the page — name, headings, navigation,
+ * buttons, labels and body prose — across its full 400–700 weight range. The
+ * condensed face is what gives the page its character, so splitting body copy
+ * into a second, neutral family would soften the one thing that makes it
+ * distinct. Body sizes are set a notch above the usual scale to keep Teko
+ * comfortable at paragraph length.
  */
 const heading = Teko({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
-});
-
-const body = Inter({
-  variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -172,7 +167,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${body.variable} ${heading.variable} h-full antialiased`}
+      className={`${heading.variable} h-full antialiased`}
     >
       <head>
         <script

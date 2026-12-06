@@ -781,6 +781,17 @@ export const ARTIFACTS: Artifact[] = [
    products first, then the analytics dashboard, then the storefront.
    ========================================================================== */
 
+/** One failure mode tested for on a product, never a claimed bug. */
+export type ProjectRisk = {
+  label: string;
+  /** What can go wrong. */
+  risk: string;
+  /** What is actually checked to catch it. */
+  check: string;
+  /** A change that would remove the risk for good. */
+  improvement: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -790,6 +801,8 @@ export type Project = {
   blurb: string;
   /** The specific things checked on it. This is the card's substance. */
   checks: string[];
+  /** Common failure modes tested for on this product. */
+  riskAreas: ProjectRisk[];
   /** Live product, where a public one exists. */
   href?: string;
 };
@@ -812,6 +825,38 @@ export const PROJECTS: Project[] = [
       "Food diary entries staying attached to the right day",
       "Empty states on a fresh install, and both themes",
     ],
+    riskAreas: [
+      {
+        label: "Multi-ride day",
+        risk: "Two rides on the same day overwrite each other, or average speed is computed from one ride only.",
+        check: "Log two rides in a day, then confirm both persist and the day's stop time and average recalculate across both.",
+        improvement: "Show a per-day ride count and a combined summary row above the ride list.",
+      },
+      {
+        label: "Midnight",
+        risk: "A ride started before midnight is filed on the wrong day, or the +1 day stop time is lost.",
+        check: "Start a ride at 23:55, end it after midnight, and confirm the date, duration and stop time.",
+        improvement: "Print the start and end date whenever they differ.",
+      },
+      {
+        label: "Food diary",
+        risk: "An entry saved near midnight attaches to the previous or the next day.",
+        check: "Add entries on both sides of midnight and confirm each lands on the day that was selected.",
+        improvement: "Show the stored date beside every entry so a mismatch is visible.",
+      },
+      {
+        label: "Empty state",
+        risk: "A fresh install shows blank panels with no hint of the first action.",
+        check: "Install clean, open every tab, and confirm the empty copy and a one-tap first action.",
+        improvement: "Add a 'log first ride' prompt to the empty state.",
+      },
+      {
+        label: "Theme contrast",
+        risk: "Text or icons disappear in one of the two themes.",
+        check: "Switch themes on every screen and measure text against its background.",
+        improvement: "Keep a contrast table for both themes and recheck it on each release.",
+      },
+    ],
     href: "https://velo-track.vercel.app/",
   },
   {
@@ -825,6 +870,38 @@ export const PROJECTS: Project[] = [
       "Weekly timetable and subject-level totals adding up",
       "Missed-session reasons recorded without blocking the next session",
       "Heatmap and insight screens at small screen widths",
+    ],
+    riskAreas: [
+      {
+        label: "Background timer",
+        risk: "The timer drifts or stops when the app is backgrounded or the screen locks.",
+        check: "Start a session, lock the screen for ten minutes, then compare the recorded time with the clock.",
+        improvement: "Show a 'running since' timestamp so drift is visible on the screen.",
+      },
+      {
+        label: "Weekly totals",
+        risk: "Subject totals do not sum to the weekly total, or a session is counted twice.",
+        check: "Add sessions across several subjects and reconcile every total against the session list.",
+        improvement: "Add a visible 'total = sum of subjects' check line.",
+      },
+      {
+        label: "Missed sessions",
+        risk: "Marking a session missed blocks or deletes the next one.",
+        check: "Miss a session, record a reason, then start the next and confirm both survive.",
+        improvement: "Keep missed sessions in a separate review list instead of the live timetable.",
+      },
+      {
+        label: "Heatmap width",
+        risk: "Heatmap cells or labels collapse or overflow on a narrow phone.",
+        check: "Open the heatmap at 320 and 390 pixels wide and confirm square cells and readable labels.",
+        improvement: "Fall back to a weekly list below 360 pixels.",
+      },
+      {
+        label: "Session edit",
+        risk: "Editing a past session leaves the old duration inside the totals.",
+        check: "Edit a session's duration and confirm the totals update with no duplicate row.",
+        improvement: "Recalculate totals from the session list rather than a stored sum.",
+      },
     ],
     href: "https://small-town-studio.vercel.app/apps/studyflow",
   },
@@ -840,6 +917,38 @@ export const PROJECTS: Project[] = [
       "Reorder recommendations matching the stock on hand",
       "The web app's layout and forms on a phone-sized screen",
     ],
+    riskAreas: [
+      {
+        label: "Cart totals",
+        risk: "The billing total ignores a line, or rounding drifts by a rupee.",
+        check: "Build a full cart with odd prices and quantities, then recompute the total by hand.",
+        improvement: "Show subtotal, tax and round-off as separate rows.",
+      },
+      {
+        label: "Stock after sale",
+        risk: "Stock does not decrement, or a return adds the wrong amount.",
+        check: "Sell, return and edit an item, comparing stock after each step.",
+        improvement: "Show a stock movement log per item with a running balance.",
+      },
+      {
+        label: "Expiry order",
+        risk: "Expired stock is counted as sellable, or the wrong batch expires first.",
+        check: "Create batches with near dates and confirm the expiry order and warnings.",
+        improvement: "Flag near-expiry items on the dashboard before they reach the counter.",
+      },
+      {
+        label: "Reorder advice",
+        risk: "A reorder suggestion ignores stock on hand or is built from stale sales.",
+        check: "Change stock and sales, then confirm the suggestion changes with them.",
+        improvement: "Show the inputs behind each suggestion so it can be argued with.",
+      },
+      {
+        label: "Mobile forms",
+        risk: "Fields overlap or the save button hides behind the keyboard on a phone.",
+        check: "Fill every form at 360 pixels wide with the on-screen keyboard open.",
+        improvement: "Keep a sticky save bar above the keyboard.",
+      },
+    ],
     href: "https://kiranatrack-web-app.vercel.app/",
   },
   {
@@ -854,6 +963,38 @@ export const PROJECTS: Project[] = [
       "Zero and empty-result states rather than a blank panel",
       "Legends, axis labels and table text readable without zooming",
     ],
+    riskAreas: [
+      {
+        label: "Filters",
+        risk: "A filter returns the wrong subset or silently resets another filter.",
+        check: "Apply each filter alone, then combine them, comparing row counts with the table.",
+        improvement: "Show active filters as removable chips above the dashboard.",
+      },
+      {
+        label: "Chart totals",
+        risk: "Chart totals do not match the table or the underlying rows.",
+        check: "Sum the table by hand and compare it with the chart and the headline tiles.",
+        improvement: "Print the row count under every chart.",
+      },
+      {
+        label: "Empty results",
+        risk: "A filter with no matches leaves a blank panel that looks broken.",
+        check: "Filter to an impossible combination and confirm a clear empty state.",
+        improvement: "Offer a 'clear filters' action inside the empty state.",
+      },
+      {
+        label: "Readability",
+        risk: "Axis labels, legends or table text are too small or get clipped.",
+        check: "Read every chart at 100 percent zoom and confirm no label is truncated.",
+        improvement: "Let any chart expand to full width on demand.",
+      },
+      {
+        label: "Cross-filter",
+        risk: "Clicking a chart segment filters the wrong field or drops the first filter.",
+        check: "Click one segment, then a second, and confirm both filters are applied.",
+        improvement: "Show a breadcrumb of the current drill path with a reset.",
+      },
+    ],
   },
   {
     slug: "taskpulse",
@@ -866,6 +1007,38 @@ export const PROJECTS: Project[] = [
       "Snooze keeping the task in play instead of closing it",
       "Category icons and tones applying consistently",
       "Times shown with AM/PM everywhere they appear",
+    ],
+    riskAreas: [
+      {
+        label: "Reminder time",
+        risk: "A reminder fires at the wrong lead time or not at all.",
+        check: "Set each lead time and confirm the alert lands on the exact minute.",
+        improvement: "Show 'next alert at' on every scheduled task.",
+      },
+      {
+        label: "After reboot",
+        risk: "Scheduled reminders are lost when the phone restarts.",
+        check: "Schedule a reminder, reboot the device, then wait and confirm it still fires.",
+        improvement: "Reschedule on boot and show a restored reminder notice.",
+      },
+      {
+        label: "Snooze",
+        risk: "Snooze closes the task instead of keeping it in play.",
+        check: "Snooze a due task and confirm it returns and stays open.",
+        improvement: "Show the snooze count on the task so repeat delays are visible.",
+      },
+      {
+        label: "Category tones",
+        risk: "A category's icon or colour applies on one screen but not another.",
+        check: "Set each category, then check the list, the detail and the reminder.",
+        improvement: "Preview the icon and tone inside the category picker.",
+      },
+      {
+        label: "Time format",
+        risk: "A time shows in 24-hour form in one place and 12-hour form in another.",
+        check: "Compare every time display belonging to the same task.",
+        improvement: "Format every time through one shared helper.",
+      },
     ],
     href: "https://small-town-studio.vercel.app/apps/taskpulse",
   },
@@ -881,6 +1054,362 @@ export const PROJECTS: Project[] = [
       "Mobile layout and navigation across the catalogue",
       "Contact paths reaching the right destination",
     ],
+    riskAreas: [
+      {
+        label: "Price & weight",
+        risk: "A weight range shows the wrong price, or two ranges overlap.",
+        check: "Open every weight option and compare the price and unit with the price list.",
+        improvement: "Show the price per kilogram beside every option.",
+      },
+      {
+        label: "Enquiry form",
+        risk: "The form submits empty, or the message is lost when validation fails.",
+        check: "Submit empty, invalid and valid entries, confirming each outcome.",
+        improvement: "Keep the entered values after a validation error.",
+      },
+      {
+        label: "Mobile catalogue",
+        risk: "Product images or navigation overflow on a phone.",
+        check: "Browse the whole catalogue at 390 pixels wide and follow every nav path.",
+        improvement: "Move filters into a bottom sheet on small screens.",
+      },
+      {
+        label: "Contact paths",
+        risk: "A contact link opens the wrong app or a dead address.",
+        check: "Tap every contact path on a phone and on desktop.",
+        improvement: "Add a copy-to-clipboard fallback beside the address.",
+      },
+      {
+        label: "Confirmation",
+        risk: "No confirmation follows an enquiry, so the buyer sends it twice.",
+        check: "Submit an enquiry and confirm a visible acknowledgement appears.",
+        improvement: "Show a reference number and an expected reply time.",
+      },
+    ],
     href: "https://vanyarootscactus.vercel.app/",
+  },
+];
+
+/* ==========================================================================
+   QA Lab
+   --------------------------------------------------------------------------
+   How a defect moves through testing, plus the failure patterns that recur.
+   None of this is a report on a named product: the stages are craft, and each
+   product's risk areas are things tested for, not bugs that were found.
+   ========================================================================== */
+
+export type QaItem = {
+  label: string;
+  /** What a visitor sees when it goes wrong. */
+  symptom: string;
+  /** Why it happens. */
+  cause: string;
+  /** The correction. */
+  fix: string;
+  /** The habit that stops it recurring. */
+  prevent: string;
+};
+
+export type QaStage = {
+  id: string;
+  label: string;
+  kicker: string;
+  summary: string;
+  items: QaItem[];
+};
+
+export const QA_STAGES: QaStage[] = [
+  {
+    id: "detect",
+    label: "Detect",
+    kicker: "Stage 01",
+    summary:
+      "Something is wrong. The first job is to notice it before a user does, then describe what was seen without guessing at the cause.",
+    items: [
+      {
+        label: "Functional break",
+        symptom:
+          "A button does nothing, a form will not submit, or a saved record disappears on reload.",
+        cause:
+          "A handler is unwired, a validation branch rejects valid input, or the save never reaches storage.",
+        fix:
+          "Reproduce it, log the exact action and any console error, and hand the developer the failing path.",
+        prevent:
+          "A smoke pass over every primary action before any build is called done.",
+      },
+      {
+        label: "Visual drift",
+        symptom:
+          "Text overlaps, a card jumps out of line, or a section is clipped at one width.",
+        cause:
+          "Fixed widths, missing wrapping, or a layout only ever checked at the designer's own screen size.",
+        fix:
+          "Measure the element, find the width where it breaks, and report the breakpoint with a screenshot.",
+        prevent:
+          "Check every screen at 320, 390, 768, 1024 and 1440 before sign-off.",
+      },
+      {
+        label: "Data mismatch",
+        symptom:
+          "A total does not match its rows, a count is off by one, or a filter shows the wrong set.",
+        cause:
+          "A stale cached value, rounding applied in the wrong place, or two sources of truth.",
+        fix:
+          "Recompute by hand from the raw rows and attach both numbers to the report.",
+        prevent:
+          "Every screen that shows a total also shows the count it is derived from.",
+      },
+    ],
+  },
+  {
+    id: "reproduce",
+    label: "Reproduce",
+    kicker: "Stage 02",
+    summary:
+      "A bug you cannot trigger again is a rumour. Reproduce it from a clean state, on a named device, with the steps written down.",
+    items: [
+      {
+        label: "Exact steps",
+        symptom: "The developer cannot make the bug happen from the report.",
+        cause:
+          "The report records the result but not the order of actions that produced it.",
+        fix:
+          "Rewrite as numbered steps from a known starting state, one action per line.",
+        prevent:
+          "Capture the steps while testing, not from memory afterwards.",
+      },
+      {
+        label: "Environment",
+        symptom: "The bug appears on one phone or browser and nowhere else.",
+        cause:
+          "The report omits device, operating system, browser version, network and account state.",
+        fix:
+          "Add a short environment block and try the same steps on a second device.",
+        prevent:
+          "Keep a standing test matrix of the devices that are actually supported.",
+      },
+      {
+        label: "Intermittent",
+        symptom: "It fails maybe one time in five and never on demand.",
+        cause:
+          "A race between a request and a render, or state left over from an earlier session.",
+        fix:
+          "Log the time and state of each attempt, then narrow the window until it fails reliably.",
+        prevent:
+          "Treat a flaky case as a real defect, never as noise.",
+      },
+    ],
+  },
+  {
+    id: "report",
+    label: "Report",
+    kicker: "Stage 03",
+    summary:
+      "The report is the product of testing. It has to survive being read by someone who was not there.",
+    items: [
+      {
+        label: "Title & severity",
+        symptom: "A wall of text in the title, or every bug marked critical.",
+        cause:
+          "No agreed severity scale, so priority is guessed differently by every reporter.",
+        fix:
+          "One line naming the broken behaviour, then severity set against impact and reach.",
+        prevent: "A shared severity table with one example per level.",
+      },
+      {
+        label: "Steps",
+        symptom: "The report has the expected result but no route to it.",
+        cause:
+          "Screenshots pasted without the actions that led to them.",
+        fix:
+          "Preconditions, numbered steps, expected, actual and evidence, in that order.",
+        prevent:
+          "A report template that will not submit with an empty steps field.",
+      },
+      {
+        label: "Expected vs actual",
+        symptom: "The developer fixes something adjacent to the real problem.",
+        cause:
+          "The report says 'broken' instead of what should have happened.",
+        fix:
+          "State the expected outcome and quote the actual text or value.",
+        prevent:
+          "Every report carries both fields, even for an obvious bug.",
+      },
+    ],
+  },
+  {
+    id: "fix",
+    label: "Fix",
+    kicker: "Stage 04",
+    summary:
+      "Testing does not stop when the ticket changes hands. The fix is reviewed for cause, scope and blast radius.",
+    items: [
+      {
+        label: "Root cause",
+        symptom: "The same bug returns a week after it was closed.",
+        cause:
+          "The symptom was patched, not the condition that produced it.",
+        fix:
+          "Ask for the cause in the fix note, then check the explanation against the steps.",
+        prevent:
+          "A fix is only closed with a one-line cause on the ticket.",
+      },
+      {
+        label: "Regression risk",
+        symptom: "A fix breaks a screen nobody thought was connected.",
+        cause:
+          "Shared state or a shared component changed for one caller.",
+        fix:
+          "List what else uses the changed path and re-test those screens.",
+        prevent:
+          "A short blast-radius note on every fix that touches shared code.",
+      },
+      {
+        label: "Fix scope",
+        symptom: "A small fix arrives bundled with unrelated changes.",
+        cause:
+          "The developer cleans up while in the file, mixing concerns in one change.",
+        fix:
+          "Ask for the fix alone, so it can be verified and reverted on its own.",
+        prevent: "One behaviour per change, reviewed before merge.",
+      },
+    ],
+  },
+  {
+    id: "retest",
+    label: "Retest",
+    kicker: "Stage 05",
+    summary:
+      "A fix is a claim until it is re-run. Same steps, clean state, and the cases around it.",
+    items: [
+      {
+        label: "Original case",
+        symptom:
+          "A fix is marked done without anyone re-running the failing steps.",
+        cause: "The ticket moves on trust instead of evidence.",
+        fix:
+          "Run the exact original steps from a clean state and record the result.",
+        prevent:
+          "A fix cannot close without a retest line naming who ran it.",
+      },
+      {
+        label: "Around the fix",
+        symptom:
+          "The original case passes but the neighbouring cases now fail.",
+        cause:
+          "Only the reported path was retested, not the family around it.",
+        fix:
+          "Re-run the sibling cases, plus the empty and error states.",
+        prevent:
+          "Retest the whole test case, not just the failing step.",
+      },
+      {
+        label: "Other device",
+        symptom: "Fixed on desktop, still broken on a phone.",
+        cause:
+          "A device-specific path was never in the original repro.",
+        fix:
+          "Re-run the case on the smallest and the largest supported screens.",
+        prevent:
+          "Add the device to the case so the next retest includes it.",
+      },
+    ],
+  },
+  {
+    id: "prevent",
+    label: "Prevent",
+    kicker: "Stage 06",
+    summary:
+      "Only prevention lowers the next defect count. A closed ticket with no case behind it teaches nothing.",
+    items: [
+      {
+        label: "Test case",
+        symptom:
+          "The same defect is found again months later by someone else.",
+        cause: "The case lived in a chat message and died there.",
+        fix:
+          "Write the steps into the suite with the expected result and link the ticket.",
+        prevent: "Every confirmed bug leaves a case behind.",
+      },
+      {
+        label: "Checklist",
+        symptom: "A whole class of defect keeps slipping through.",
+        cause:
+          "The checklist covers features, not the failure modes behind them.",
+        fix:
+          "Add the failure mode as a line item with a concrete check.",
+        prevent: "Review the checklist after every escaped bug.",
+      },
+      {
+        label: "Guardrail",
+        symptom:
+          "A rule exists in a document nobody reads before shipping.",
+        cause:
+          "Prevention depends on memory rather than a step in the process.",
+        fix:
+          "Turn the rule into a required field, a test, or an item on the release list.",
+        prevent:
+          "Automate the check where the cost is low; keep the rest on the release gate.",
+      },
+    ],
+  },
+];
+
+/** Defect categories, as a share of what manual testing tends to catch. */
+export const QA_CHART_CATEGORIES = [
+  { label: "Validation & input", value: 28 },
+  { label: "Layout & responsive", value: 22 },
+  { label: "Data & totals", value: 20 },
+  { label: "State & session", value: 17 },
+  { label: "Performance & loading", value: 13 },
+];
+
+/** Where a defect is caught decides what it costs to fix. Relative units. */
+export const QA_CHART_COSTS = [
+  { label: "Design review", value: 1 },
+  { label: "Development", value: 4 },
+  { label: "QA", value: 10 },
+  { label: "Staging", value: 25 },
+  { label: "Production", value: 60 },
+];
+
+/** Symptom to prevention, for three failures every tester meets. */
+export const QA_FLOWS = [
+  {
+    id: "form",
+    label: "Form accepts bad input",
+    symptom:
+      "An empty or malformed field submits without a message, or the error appears somewhere else.",
+    cause:
+      "Validation runs on the server only, or the client rule checks a different field from the one being submitted.",
+    fix:
+      "Validate on submit and on blur, show the message beside the field, and keep the entered values.",
+    prevent:
+      "One shared validation schema used by both the form and the endpoint.",
+  },
+  {
+    id: "totals",
+    label: "Totals do not add up",
+    symptom:
+      "The cart total differs from the line items by a small amount, or a count is off by one.",
+    cause:
+      "Rounding applied per line and again on the sum, or a stored total that was never recalculated.",
+    fix:
+      "Compute the total from the current lines in one place and show the row count beside it.",
+    prevent:
+      "A test case that recomputes every total from its raw rows.",
+  },
+  {
+    id: "mobile",
+    label: "Layout breaks on mobile",
+    symptom:
+      "A card overflows the screen, or the save button hides under the keyboard.",
+    cause:
+      "Fixed pixel widths and no test below tablet size.",
+    fix:
+      "Use wrapping and min-width zero, then test at 360 pixels with the keyboard open.",
+    prevent:
+      "Every screen checked at 320 and 390 pixels before sign-off.",
   },
 ];
