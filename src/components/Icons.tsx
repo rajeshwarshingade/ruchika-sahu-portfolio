@@ -95,6 +95,14 @@ export function Trophy(props: IconProps) {
   );
 }
 
+export function Menu(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </Icon>
+  );
+}
+
 export function Close(props: IconProps) {
   return (
     <Icon {...props}>

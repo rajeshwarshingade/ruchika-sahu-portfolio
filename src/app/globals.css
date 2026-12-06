@@ -820,6 +820,86 @@
   outline-offset: 2px;
 }
 
+/*
+ * Mobile disclosure menu. It hangs off the fixed header, so it scrolls with the
+ * page rather than trapping the viewport; a short list of anchors does not need
+ * a full-screen sheet.
+ */
+.mobile-nav {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  margin: 0.35rem 1rem 0;
+  padding: 0.45rem;
+  display: grid;
+  gap: 0.15rem;
+  max-height: calc(100dvh - 5.5rem);
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: var(--shadow-raised-lg);
+  backdrop-filter: blur(10px);
+  transform-origin: top right;
+  animation: mobile-nav-in 180ms var(--ease-soft) both;
+}
+
+@keyframes mobile-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.7rem;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  transition:
+    background-color 160ms var(--ease-soft),
+    color 160ms var(--ease-soft);
+}
+
+.mobile-nav-link::before {
+  content: "";
+  flex: none;
+  width: 0.35rem;
+  height: 0.35rem;
+  margin-right: 0.7rem;
+  border-radius: 999px;
+  background: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(179, 22, 92, 0.12);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:focus-visible {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-deep);
+}
+
+.mobile-nav-link:focus-visible {
+  outline: 2px solid var(--color-brand-deep);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav {
+    animation: none;
+  }
+}
+
 /* At tablet widths the seven pills and the brand have to share one line. */
 @media (max-width: 900px) {
   .nav-pill {
